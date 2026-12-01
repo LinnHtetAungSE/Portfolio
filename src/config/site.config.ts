@@ -3,7 +3,7 @@ import { skills } from "./skills.config";
 import { socials } from "./socialLinks.config";
 
 export const site = {
-  url: new URL(process.env.PORTFOLIO_URL ?? "https://linhtetaung.netlify.app"),
+  url: new URL(process.env.PORTFOLIO_URL ?? "https://linhtetaung.digitclover.com"),
   name: "Lin Htet Aung",
   role: "Full-Stack Software Engineer",
   email: "linnhtet3064@gmail.com",
