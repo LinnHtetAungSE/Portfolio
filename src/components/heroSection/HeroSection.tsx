@@ -3,22 +3,71 @@ import Link from "next/link";
 import { MagneticLink } from "@/components/common/MagneticLink";
 import { Parallax } from "@/components/common/Parallax";
 
-export function HeroSection() {
+export function HeroSection({ locale = "en" }: { locale?: "en" | "my" }) {
+  const isBurmese = locale === "my";
   return (
-    <section id="about-me" className="hero">
+    <section id="about-me" className="hero" lang={isBurmese ? "my" : "en"}>
       <div className="hero-copy">
-        <p className="eyebrow">Full-stack software engineer</p>
-        <h1>Lin Htet <span>Aung.</span></h1>
+        <p className="eyebrow">
+          {isBurmese
+            ? "Full-stack Software engineer"
+            : "Full-stack software engineer"}
+        </p>
+        <h1>
+          {isBurmese ? (
+            <>
+              {" "}
+              <span>လင်း</span>ထက်အောင်
+            </>
+          ) : (
+            <>
+              <span>Lin</span>HtetAung
+            </>
+          )}
+        </h1>
         <p className="hero-description">
-          I build full-stack web applications and ERP tools. I’ve worked on software projects for teams in Myanmar, including ERP and learning platforms, as well as real estate and digital insurance products. <Link className="inline-link" href="/experience" prefetch={false}>See my engineering experience.</Link>
+          {isBurmese ? (
+            <>
+              ERP စနစ်များ၊ အွန်လိုင်းသင်ကြားရေးပလက်ဖောင်းများနှင့်
+              စီးပွားရေးလုပ်ငန်းသုံး ဝဘ်အက်ပလီကေးရှင်းများ တည်ဆောက်ပေးပါသည်။
+              မြန်မာနိုင်ငံရှိ အဖွဲ့များနှင့် ERP၊ ပညာရေးအပါအဝင်
+              ပရောဂျက်များတွင် လုပ်ကိုင်ခဲ့ပါသည်။{" "}
+              <Link
+                className="inline-link"
+                href="/mm/experience"
+                prefetch={false}
+              >
+                အတွေ့အကြုံကို ကြည့်ရန်။
+              </Link>
+            </>
+          ) : (
+            <>
+              I build full-stack web applications and ERP tools. I’ve worked on
+              software projects for teams in Myanmar, including ERP and learning
+              platforms, as well as real estate and digital insurance products.{" "}
+              <Link className="inline-link" href="/experience" prefetch={false}>
+                See my engineering experience.
+              </Link>
+            </>
+          )}
         </p>
         <div className="hero-actions">
-          <MagneticLink href="/projects">Explore projects</MagneticLink>
-          <a href="/LinHtetAung_Resume.pdf" className="action action-secondary" download>
-            <Download size={17} aria-hidden="true" /> Résumé
+          <MagneticLink href={isBurmese ? "/mm/projects" : "/projects"}>
+            {isBurmese ? "ပရောဂျက်များ ကြည့်ရန်" : "Explore projects"}
+          </MagneticLink>
+          <a
+            href="/LinHtetAung_Resume.pdf"
+            className="action action-secondary"
+            download
+          >
+            <Download size={17} aria-hidden="true" />{" "}
+            {isBurmese ? "ကိုယ်ရေးအကျဉ်း" : "Résumé"}
           </a>
         </div>
-        <p className="hero-location"><MapPin size={16} aria-hidden="true" /> Chiang Mai, Thailand</p>
+        <p className="hero-location">
+          <MapPin size={16} aria-hidden="true" />{" "}
+          {isBurmese ? "ချင်းမိုင်၊ ထိုင်းနိုင်ငံ" : "Chiang Mai, Thailand"}
+        </p>
       </div>
       <div className="hero-visual">
         <Parallax className="hero-glow-layer" distance={50} hero>
@@ -40,11 +89,23 @@ export function HeroSection() {
             decoding="async"
           />
         </Parallax>
-        <Parallax className="hero-badge-layer hero-badge-code" distance={-32} hero>
-          <span className="hero-badge"><Code2 size={20} aria-hidden="true" /> Frontend</span>
+        <Parallax
+          className="hero-badge-layer hero-badge-code"
+          distance={-32}
+          hero
+        >
+          <span className="hero-badge">
+            <Code2 size={20} aria-hidden="true" /> Frontend
+          </span>
         </Parallax>
-        <Parallax className="hero-badge-layer hero-badge-stack" distance={-58} hero>
-          <span className="hero-badge"><Layers3 size={20} aria-hidden="true" /> Backend</span>
+        <Parallax
+          className="hero-badge-layer hero-badge-stack"
+          distance={-58}
+          hero
+        >
+          <span className="hero-badge">
+            <Layers3 size={20} aria-hidden="true" /> Backend
+          </span>
         </Parallax>
       </div>
     </section>

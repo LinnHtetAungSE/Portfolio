@@ -5,17 +5,17 @@ import { MotionProvider } from "@/components/common/MotionProvider";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { site, structuredData } from "@/config/site.config";
-import "./globals.css";
+import "../globals.css";
 
 const headingFont = localFont({
-  src: "../../public/fonts/plus-jakarta-sans.woff2",
+  src: "../../../public/fonts/plus-jakarta-sans.woff2",
   weight: "400 800",
   display: "swap",
   variable: "--font-heading",
 });
 
 const bodyFont = localFont({
-  src: "../../public/fonts/inter.woff2",
+  src: "../../../public/fonts/inter.woff2",
   weight: "400 700",
   display: "swap",
   preload: false,

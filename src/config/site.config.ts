@@ -23,7 +23,14 @@ export function pageMetadata(
   return {
     title: fullTitle,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      languages: {
+        en: path,
+        my: `/mm${path === "/" ? "" : path}`,
+        "x-default": path,
+      },
+    },
     openGraph: { title: fullTitle, description, url: path, type: "website", siteName: site.name, images: [{ url: image, alt: imageAlt }], locale: "en_US" },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [{ url: image, alt: imageAlt }] },
   };
