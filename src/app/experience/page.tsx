@@ -5,7 +5,7 @@ import { Reveal } from "@/components/common/Reveal";
 import { MagneticLink } from "@/components/common/MagneticLink";
 import { pageMetadata } from "@/config/site.config";
 
-export const metadata = pageMetadata("/experience", "Software Engineering Experience with Myanmar Teams", "Explore Lin Htet Aung’s work as a software engineer at Ace Data Systems in Myanmar, including real estate, insurance, and full-stack web development.");
+export const metadata = pageMetadata("/experience", "Software Engineering Experience with Myanmar Teams", "Explore Lin Htet Aung’s experience building software for teams in Myanmar, including ERP and learning platforms, real estate, insurance, and full-stack web development.");
 
 const services = [
   { title: "Full-stack web development", text: "Build or extend a web application, from responsive interfaces to APIs and data workflows." },
@@ -23,7 +23,7 @@ export default function ExperiencePage() {
   return (
     <main id="main-content" className="page-shell">
       <SectionHeading title="Software engineering experience">
-        At Ace Data Systems in Myanmar, I worked on <Link className="inline-link" href="/projects/brick-ledger" prefetch={false}>Brick Ledger’s real estate platform</Link> and digital products for Tokio Marine Singapore. My freelance work includes ERP and education applications.
+        I’ve worked on software projects for teams in Myanmar, including ERP and learning platforms. My experience also includes <Link className="inline-link" href="/projects/brick-ledger" prefetch={false}>Brick Ledger’s real estate platform</Link> and digital products for Tokio Marine Singapore, as well as freelance ERP and education applications.
       </SectionHeading>
       <section aria-labelledby="services-title">
         <Reveal className="section-top"><h2 id="services-title">Services</h2></Reveal>

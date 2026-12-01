@@ -6,7 +6,7 @@ export const site = {
   url: new URL(process.env.PORTFOLIO_URL ?? "https://linhtetaung.digitclover.com"),
   name: "Lin Htet Aung",
   role: "Full-Stack Software Engineer",
-  description: "Lin Htet Aung is a full-stack software engineer based in Chiang Mai, Thailand, with software engineering experience at Ace Data Systems in Myanmar.",
+  description: "Lin Htet Aung is a full-stack software engineer based in Chiang Mai, Thailand, with experience building software projects for teams in Myanmar, including ERP and learning platforms.",
   email: "linnhtet3064@gmail.com",
   image: "/profile-image.png",
 };
@@ -44,11 +44,6 @@ export const structuredData = {
       image: new URL(site.image, site.url).href,
       sameAs: socials.map(({ url }) => url),
       knowsAbout: skills.map(({ name }) => name),
-      affiliation: {
-        "@type": "Organization",
-        name: "Ace Data Systems",
-        address: { "@type": "PostalAddress", addressCountry: "MM" },
-      },
     },
     { "@type": "WebSite", "@id": new URL("/#website", site.url).href, name: site.name, url: site.url.href, inLanguage: "en", publisher: { "@id": personId } },
   ],

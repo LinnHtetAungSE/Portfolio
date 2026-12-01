@@ -6,12 +6,12 @@ import { Reveal } from "@/components/common/Reveal";
 import { SkillsSection } from "@/components/skills/SkillsSection";
 import { pageMetadata, personId, site } from "@/config/site.config";
 
-export const metadata = pageMetadata("/about", "Software Engineering Background", "Meet Lin Htet Aung, a full-stack software engineer in Chiang Mai. Explore his career at Ace Data Systems in Myanmar, ERP projects, and open-source work.");
+export const metadata = pageMetadata("/about", "Software Engineering Background", "Meet Lin Htet Aung, a full-stack software engineer based in Chiang Mai, Thailand. Explore his experience building ERP, learning, real estate, and insurance software projects for teams in Myanmar and beyond.");
 
 const milestones = [
   { year: "2023", title: "Frontend developer at BIGSOFT", text: "Worked on BAYON App v2, improving the real estate search experience and integrating interactive maps." },
   { year: "2024", title: "Freelance full-stack engineering", text: "Built POS and stock workflows for HP Tower ERP and worked on registration, progress tracking, and real-time chat for an education platform." },
-  { year: "2024 onward", title: "Software engineering at Ace Data Systems, Myanmar", text: "Integrated wallet and token purchase workflows for Brick Ledger and worked on validation and referral features for Tokio Marine Singapore’s digital products." },
+  { year: "2024", title: "Software engineering projects for Myanmar teams", text: "Integrated wallet and token purchase workflows for Brick Ledger and worked on validation and referral features for Tokio Marine Singapore’s digital products." },
 ];
 
 export default function AboutPage() {
