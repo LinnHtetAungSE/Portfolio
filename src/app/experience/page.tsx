@@ -1,0 +1,46 @@
+import { WorkHistories } from "@/components/experience/WorkHistories";
+import { SectionHeading } from "@/components/common/SectionHeading";
+import { Reveal } from "@/components/common/Reveal";
+import { MagneticLink } from "@/components/common/MagneticLink";
+import { pageMetadata } from "@/config/site.config";
+
+export const metadata = pageMetadata("/experience", "Software Engineering Experience & Services", "Review Lin Htet Aung’s full-stack software engineering services and work history in ERP, real estate, real-time web applications, and insurance.");
+
+const services = [
+  { title: "Full-stack web development", text: "Build or extend a web application, from responsive interfaces to APIs and data workflows." },
+  { title: "ERP and operations tools", text: "Connect order, inventory, and accounting workflows so teams can work with the same operational records." },
+  { title: "Existing application improvements", text: "Improve validation, integrations, performance, and usability in an application already in production." },
+];
+
+const questions = [
+  { question: "Can you work with an existing codebase?", answer: "Yes. I’ve maintained production applications and added features to existing systems. I start by reviewing the current workflow, architecture, and release constraints." },
+  { question: "Can you build custom ERP workflows?", answer: "Yes. My ERP work includes invoicing, stock movements, goods receipts, and accounting integration. We can start with one workflow and define how it connects to the rest of the business." },
+  { question: "What should I include in a project inquiry?", answer: "Share the workflow you want to improve, who uses it, any existing software involved, and your target timeline." },
+];
+
+export default function ExperiencePage() {
+  return (
+    <main id="main-content" className="page-shell">
+      <SectionHeading title="Experience">
+        Full-stack engineering for business operations, insurance, real estate, and education.
+      </SectionHeading>
+      <section aria-labelledby="services-title">
+        <Reveal className="section-top"><h2 id="services-title">Services</h2></Reveal>
+        <div className="strength-grid">
+          {services.map(({ title, text }) => <article key={title} className="surface content-panel"><h3>{title}</h3><p>{text}</p></article>)}
+        </div>
+      </section>
+      <WorkHistories />
+      <section className="content-section" aria-labelledby="faq-title">
+        <Reveal><h2 id="faq-title">Frequently asked questions</h2></Reveal>
+        <div className="surface faq">
+          {questions.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+        </div>
+      </section>
+      <section className="home-cta surface">
+        <div><h2>Let’s discuss your project</h2><p>Share your goals, scope, and timeline.</p></div>
+        <MagneticLink href="/contact">Get in touch</MagneticLink>
+      </section>
+    </main>
+  );
+}

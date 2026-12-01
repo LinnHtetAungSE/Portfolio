@@ -1,11 +1,11 @@
-export const NavBrand: React.FC = () => {
+import Image from "next/image";
+import Link from "next/link";
+
+export function NavBrand() {
   return (
-    <a
-      href="/"
-      className="text-xl font-black text-slate-900 tracking-tighter group flex items-center gap-2"
-    >
-      <div className="w-2 h-2 bg-sky-600 rounded-full" />
-      Lin Htet.
-    </a>
+    <Link href="/" className="nav-brand">
+      <Image src="/lh-mark.svg" alt="" width={34} height={34} className="nav-monogram" />
+      <span>Lin Htet Aung</span>
+    </Link>
   );
-};
+}

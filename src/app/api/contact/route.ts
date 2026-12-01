@@ -1,57 +1,51 @@
 import { NextResponse } from "next/server";
 import sgMail from "@sendgrid/mail";
 
-sgMail.setApiKey(process.env.SENDGRID_API_KEY!);
+const unavailable = "The form is temporarily unavailable. Please email me directly.";
 
 export async function POST(request: Request) {
+  let body: unknown;
   try {
-    const { name, email, message } = await request.json();
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Enter a name, email address, and message." }, { status: 400 });
+  }
 
-    const hostEmail = process.env.SENDGRID_ACCOUNT_EMAIL;
-    const hostTemplateId = process.env.SENDGRID_GET_IN_TOUCH_HOST_TEMPLATE_ID;
-    const templateId = process.env.SENDGRID_GET_IN_TOUCH_TEMPLATE_ID;
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Enter a name, email address, and message." }, { status: 400 });
+  }
 
-    if (!hostEmail || !hostTemplateId || !templateId) {
-      return NextResponse.json({ error: "Missing env" }, { status: 400 });
-    }
+  const fields = body as Record<string, unknown>;
+  if (typeof fields.website === "string" && fields.website.trim()) {
+    return NextResponse.json({ success: true });
+  }
 
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
-      );
-    }
+  const name = typeof fields.name === "string" ? fields.name.trim() : "";
+  const email = typeof fields.email === "string" ? fields.email.trim() : "";
+  const message = typeof fields.message === "string" ? fields.message.trim() : "";
 
-    const hostEmailData = {
+  if (!name || name.length > 100 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 4000) {
+    return NextResponse.json({ error: "Enter a valid email and keep your name and message within the form limits." }, { status: 400 });
+  }
+
+  const apiKey = process.env.SENDGRID_API_KEY;
+  const hostEmail = process.env.SENDGRID_ACCOUNT_EMAIL;
+  const templateId = process.env.SENDGRID_GET_IN_TOUCH_HOST_TEMPLATE_ID;
+  if (!apiKey || !hostEmail || !templateId) {
+    return NextResponse.json({ error: unavailable }, { status: 503 });
+  }
+
+  try {
+    sgMail.setApiKey(apiKey);
+    await sgMail.send({
       from: { email: hostEmail },
       to: { email: hostEmail },
       replyTo: { email },
-      dynamicTemplateData: { email, message, name },
-      templateId: hostTemplateId,
-    };
-
-    const userEmailData = {
-      from: { email: hostEmail },
-      to: { email },
-      dynamicTemplateData: { name, message },
       templateId,
-    };
-
-    await Promise.all([sgMail.send(hostEmailData), sgMail.send(userEmailData)]);
-
-    return NextResponse.json({
-      success: true,
-      message: "Email sent successfully",
+      dynamicTemplateData: { name, email, message },
     });
-  } catch (error) {
-    console.error(error);
-    return NextResponse.json(
-      { error: "Failed to send email" },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json({ error: unavailable }, { status: 502 });
   }
-}
-
-export async function OPTIONS() {
-  return NextResponse.json({}, { status: 200 });
 }

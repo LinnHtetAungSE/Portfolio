@@ -1,9 +1,9 @@
 import { Navbar } from "./Navbar";
 
-export const Header: React.FC = () => {
+export function Header() {
   return (
-    <header className="relative w-full">
+    <header className="site-header">
       <Navbar />
     </header>
   );
-};
+}

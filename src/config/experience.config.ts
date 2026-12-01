@@ -33,7 +33,7 @@ export const experiences: Experience[] = [
   },
   {
     date: "April 2024 - Aug 2024",
-    title: "ERP Systems",
+    title: "HP Tower ERP",
     position: "Fullstack Software Engineer",
     company: "Freelance Projects",
     description:

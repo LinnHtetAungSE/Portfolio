@@ -1,67 +1,40 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import Link from "next/link";
+import { JsonLd } from "@/components/common/JsonLd";
 import { Header } from "@/components/header/Header";
+import { site, structuredData } from "@/config/site.config";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Lin Htet Aung | Full-Stack Software Engineer",
-    template: "%s | Lin Htet Aung",
+  metadataBase: site.url,
+  title: `${site.name} | ${site.role}`,
+  authors: [{ name: site.name }],
+  creator: site.name,
+  icons: {
+    icon: [{ url: "/lh-mark.svg", type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
-  description:
-    "Portfolio of Lin Htet Aung, a Full-Stack Software Engineer specializing in high-performance web architecture, Next.js, TypeScript, .NET, and Spring Boot.",
-  keywords: [
-    "Lin Htet Aung",
-    "Software Engineer",
-    "Full-Stack Developer",
-    "Next.js Developer",
-    "Nest.js Developer",
-    "Myanmar Developer",
-    "Backend Developer",
-    "MERN-Stack Developer",
-    "Library Developer",
-    "Frontend Developer",
-    "TypeScript",
-    ".NET",
-    "Spring Boot",
-    "Web Architecture",
-    "Chiang Mai Developer",
-  ],
-  authors: [{ name: "Lin Htet Aung" }],
-  creator: "Lin Htet Aung",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://linhtetaung.netlify.app/",
-    title: "Lin Htet Aung | Full-Stack Software Engineer",
-    description:
-      "Expert technical solutions and high-performance web development by Lin Htet Aung.",
-    siteName: "Lin Htet Aung Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lin Htet Aung | Full-Stack Software Engineer",
-    description:
-      "Expert technical solutions and high-performance web development by Lin Htet Aung.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="bg-white antialiased text-slate-900 relative">
-        <div className="fixed inset-0 -z-50 overflow-hidden pointer-events-none bg-[#0b0f19]">
-          <div className="gradient-bg" />
-          <div className="grid-overlay" />
-        </div>
-
+    <html lang="en">
+      <head>
+        <JsonLd data={structuredData} />
+      </head>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
-        <main className="relative z-10">{children}</main>
+        {children}
+        <footer className="site-footer page-shell">
+          <Link href="/">{site.name}</Link>
+          <span>Chiang Mai, Thailand</span>
+          <nav aria-label="Footer">
+            <Link href="/libraries">Open-source libraries</Link>
+            <Link href="/contact">Get in touch</Link>
+          </nav>
+        </footer>
       </body>
     </html>
   );

@@ -1,43 +1,34 @@
 "use client";
 
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import { NavBrand } from "./NavBrand";
 import { NavMenu } from "./NavMenus";
-import { Menu, X } from "lucide-react";
 
-export const Navbar: React.FC = () => {
+export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav
-      className="fixed top-8 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl bg-white/80 backdrop-blur-md border border-slate-100 px-8 py-4 flex justify-between items-center z-50 rounded-2xl transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-slate-200/40"
-      aria-label="Main Navigation"
-    >
+    <nav className="site-nav" aria-label="Main navigation" onKeyDown={(event) => {
+      if (event.key === "Escape" && isOpen) {
+        setIsOpen(false);
+        event.currentTarget.querySelector("button")?.focus();
+      }
+    }}>
       <NavBrand />
-
-      <div className="hidden md:flex items-center">
-        <NavMenu setCloseNavbar={() => setIsOpen(false)} />
-      </div>
-
       <button
-        className="md:hidden text-slate-900 transition-transform active:scale-90"
+        type="button"
+        className="menu-toggle"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle menu"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
+        aria-controls="main-menu"
       >
-        {isOpen ? <X size={20} /> : <Menu size={20} />}
+        {isOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
-
-      <div
-        className={`absolute top-[110%] left-0 w-full bg-white border border-slate-100 rounded-2xl md:hidden transition-all duration-300 ${
-          isOpen
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 -translate-y-2 pointer-events-none"
-        }`}
-      >
-        <div className="py-8">
-          <NavMenu setCloseNavbar={() => setIsOpen(false)} mobile />
-        </div>
+      <div id="main-menu" className={isOpen ? "nav-menu nav-menu-open" : "nav-menu"}>
+        <NavMenu setCloseNavbar={() => setIsOpen(false)} />
       </div>
     </nav>
   );
-};
+}

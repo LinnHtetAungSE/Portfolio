@@ -1,9 +1,9 @@
-import { NavigationMenu } from "@/type";
+import type { NavigationMenu } from "@/type";
 
 export const navMenus: NavigationMenu[] = [
-  { text: "About Me", href: "#about-me" },
-  { text: "Tech Stack", href: "#tech-stack" },
-  { text: "Experience", href: "#experience" },
-  { text: "Projects", href: "#projects" },
-  { text: "Contact", href: "#contact" },
+  { text: "Home", href: "/" },
+  { text: "About", href: "/about" },
+  { text: "Projects", href: "/projects" },
+  { text: "Experience", href: "/experience" },
+  { text: "Contact", href: "/contact" },
 ];

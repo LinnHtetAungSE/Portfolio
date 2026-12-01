@@ -7,6 +7,7 @@ export interface NavigationMenu {
 
 export interface PersonalSkill {
   name: string;
+  icon: string;
   since: string;
   score: number;
 }
@@ -26,15 +27,22 @@ export interface Experience {
   skills: string[];
 }
 
+export type ProjectCategory = "ERP" | "Case Studies";
+
 export interface FeaturedProject {
+  slug: string;
   name: string;
   imgUrl: string;
+  imageAlt: string;
+  sector: string;
+  categories: ProjectCategory[];
   techs: string[];
-  gitHubLink: string;
-  websiteLink: string;
+  websiteLink?: string;
   peekDescription: string;
-  fullDescription: string;
-  year: string;
+  problem: string;
+  solution: string;
+  results: string;
+  year?: string;
 }
 
 export interface Library {

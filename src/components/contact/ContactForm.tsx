@@ -1,101 +1,50 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from "../common/Button";
+import { useState, type FormEvent } from "react";
 
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
+export default function ContactForm() {
+  const [status, setStatus] = useState<{ state: "idle" | "sending" | "sent" | "failed"; message: string }>({
+    state: "idle", message: "",
   });
-  const [status, setStatus] = useState("Send");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("Sending...");
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setStatus({ state: "sending", message: "Sending your message…" });
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-
-      if (response.ok) {
-        setStatus("Email sent successfully!");
-        setFormData({ name: "", email: "", message: "" });
-      } else {
-        setStatus("Failed to send email.");
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        setStatus({ state: "failed", message: result?.error ?? "Your message couldn’t be sent. Please try again or email me directly." });
+        return;
       }
-    } catch (error) {
-      setStatus("An error occurred.");
+      form.reset();
+      setStatus({ state: "sent", message: "Message sent. Thanks for reaching out." });
+    } catch {
+      setStatus({ state: "failed", message: "Your message couldn’t be sent. Please try again or email me directly." });
     }
-  };
+  }
 
   return (
-    <div>
-      <h2 className="text-xl md:text-2xl font-semibold mb-4">Contact Form</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="name" className="block mb-1">
-            Name
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            placeholder="Please enter name here"
-            className="bg-soft-cream w-full px-4 py-2 border rounded focus:ring-sky-9 focus:ring-opacity-50"
-            value={formData.name}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="email" className="block mb-1">
-            Email
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Please enter email here"
-            className="bg-soft-cream w-full px-4 py-2 border rounded focus:ring-sky-9 focus:ring-opacity-50"
-            value={formData.email}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="message" className="block mb-1">
-            Message
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            placeholder="Please enter your message here"
-            rows={4}
-            className="bg-soft-cream w-full px-4 py-2 border rounded focus:ring-sky-9 focus:ring-opacity-50"
-            value={formData.message}
-            onChange={handleChange}
-          />
-        </div>
-
-        <Button type="submit">{status}</Button>
-      </form>
-    </div>
+    <form onSubmit={handleSubmit} className="surface contact-form">
+      <h2>Send a message</h2>
+      <div className="field-pair">
+        <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
+        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+      </div>
+      <label>Message<textarea name="message" rows={6} maxLength={4000} required /></label>
+      <div className="contact-trap" aria-hidden="true">
+        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
+      <button className="action action-primary" type="submit" disabled={status.state === "sending"}>
+        {status.state === "sending" ? "Sending…" : "Send message"}
+      </button>
+      <p role="status" className="form-status" data-state={status.state}>{status.message}</p>
+    </form>
   );
-};
-
-export default ContactForm;
+}
