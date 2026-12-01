@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import * as m from "framer-motion/m";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -12,7 +13,7 @@ export function MagneticLink({ href, children }: { href: string; children: React
   const reducedMotion = useReducedMotion();
 
   return (
-    <motion.span
+    <m.span
       className="magnetic-target"
       onPointerMove={(event) => {
         if (reducedMotion || event.pointerType !== "mouse") return;
@@ -22,9 +23,9 @@ export function MagneticLink({ href, children }: { href: string; children: React
       }}
       onPointerLeave={() => { x.set(0); y.set(0); }}
     >
-      <motion.span style={{ x: springX, y: springY }}>
+      <m.span style={{ x: springX, y: springY }}>
         <Link className="action action-primary" href={href}>{children}</Link>
-      </motion.span>
-    </motion.span>
+      </m.span>
+    </m.span>
   );
 }

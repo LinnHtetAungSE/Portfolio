@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: Props) {
       <article>
         <SectionHeading title={project.name}>{project.peekDescription}</SectionHeading>
         <div className="detail-layout">
-          <ProjectImage project={project} />
+          <ProjectImage project={project} detail />
           <aside className="detail-facts surface" aria-label="Project facts">
             <p className="eyebrow">{project.sector}</p>
             {project.year && <p className="meta">{project.year}</p>}

@@ -1,5 +1,4 @@
 import { Code2, Download, Layers3, MapPin } from "lucide-react";
-import Image from "next/image";
 import { MagneticLink } from "@/components/common/MagneticLink";
 import { Parallax } from "@/components/common/Parallax";
 
@@ -26,12 +25,18 @@ export function HeroSection() {
         </Parallax>
         <div className="hero-orbit" aria-hidden="true" />
         <Parallax className="portrait-layer" distance={26} hero>
-          <Image
-            src="/hero-portrait.png"
+          {/* Serve the transparent LCP image directly from Netlify's CDN. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/portrait/hero-640.webp"
+            srcSet="/portrait/hero-384.webp 384w, /portrait/hero-640.webp 640w, /portrait/hero-960.webp 960w"
+            sizes="(max-width: 767px) calc(92vw - 31px), (max-width: 1244px) 43vw, 520px"
+            width={640}
+            height={652}
             alt="Lin Htet Aung in a dark suit and blue tie"
-            fill
-            sizes="(max-width: 767px) 85vw, 540px"
-            priority
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
           />
         </Parallax>
         <Parallax className="hero-badge-layer hero-badge-code" distance={-32} hero>

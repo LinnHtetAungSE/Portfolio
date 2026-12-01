@@ -11,11 +11,18 @@ export function LibraryHubSection() {
       </SectionHeading>
 
       <div className="library-grid">
-        {libraries.map((library) => (
+        {libraries.map((library, index) => (
           <article key={library.name} className="library-card">
             {library.imgUrl && (
               <div className="library-media">
-                <Image src={library.imgUrl} alt={`${library.name} package artwork`} fill sizes="(max-width: 767px) 92vw, 380px" />
+                <Image
+                  src={library.imgUrl}
+                  alt={`${library.name} package artwork`}
+                  fill
+                  sizes="(max-width: 540px) calc(100vw - 34px), (max-width: 767px) calc(50vw - 26px), (max-width: 950px) calc(50vw - 42px), (max-width: 1244px) calc(33.33vw - 34px), 381px"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : undefined}
+                />
               </div>
             )}
             <div className="library-content">

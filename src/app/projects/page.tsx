@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       <ProjectFilters items={featuredProjects.map((project, index) => ({
         slug: project.slug,
         categories: project.categories,
-        card: <Reveal delay={(index % 3) * 0.045}><ProjectCard project={project} heading="h2" /></Reveal>,
+        card: <Reveal delay={(index % 3) * 0.045}><ProjectCard project={project} heading="h2" aboveFold={index === 0} /></Reveal>,
       }))} />
     </main>
   );

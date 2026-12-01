@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion, useScroll, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useRef, type ReactNode } from "react";
 
 export function Parallax({
@@ -24,9 +25,9 @@ export function Parallax({
 
   return (
     <div ref={ref} className={className}>
-      <motion.div className="parallax-layer" style={{ y: reducedMotion ? 0 : y }}>
+      <m.div className="parallax-layer" style={{ y: reducedMotion ? 0 : y }}>
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

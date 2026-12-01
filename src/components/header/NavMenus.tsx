@@ -13,6 +13,7 @@ export function NavMenu({ setCloseNavbar }: { setCloseNavbar: () => void }) {
         <li key={menu.href}>
           <Link
             href={menu.href}
+            prefetch={false}
             onClick={setCloseNavbar}
             aria-current={pathname === menu.href ? "page" : undefined}
             data-active={pathname === menu.href || pathname.startsWith(`${menu.href}/`) ? true : undefined}

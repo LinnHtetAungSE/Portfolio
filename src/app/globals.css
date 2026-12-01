@@ -1,18 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: Inter;
-  src: url("/fonts/inter.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
-  font-weight: 400 800;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   --bg: #f4f6fa;
@@ -23,7 +10,7 @@
   --blue: #284ed1;
   --blue-dark: #1b379d;
   --tint: #eaf0ff;
-  --display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: var(--font-heading), -apple-system, BlinkMacSystemFont, sans-serif;
   --shell: 1180px;
 }
 
@@ -33,7 +20,7 @@ body {
   min-height: 100svh;
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 ::selection { color: white; background: var(--blue); }
@@ -91,7 +78,7 @@ main.page-shell { flex: 1; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 .hero-orbit::after { position: absolute; content: ""; inset: -11%; border: 1px solid #7e9be42f; border-radius: inherit; }
 .portrait-layer { position: absolute; inset: 3% 4% 0; }
 .portrait-layer .parallax-layer { position: relative; height: 100%; }
-.portrait-layer img { object-fit: contain; object-position: center bottom; mask-image: linear-gradient(to bottom, black 78%, transparent 100%); }
+.portrait-layer img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; mask-image: linear-gradient(to bottom, black 78%, transparent 100%); }
 .hero-badge-layer { position: absolute; }
 .hero-badge-code { left: 6%; top: 38%; }
 .hero-badge-stack { right: 5%; bottom: 21%; }

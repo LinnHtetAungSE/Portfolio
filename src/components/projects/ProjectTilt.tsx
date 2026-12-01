@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import * as m from "framer-motion/m";
 import type { ReactNode } from "react";
 
 export function ProjectTilt({ children }: { children: ReactNode }) {
@@ -21,7 +22,7 @@ export function ProjectTilt({ children }: { children: ReactNode }) {
       }}
       onPointerLeave={() => { tiltX.set(0); tiltY.set(0); }}
     >
-      <motion.div className="tilt-content" style={{ rotateX, rotateY }}>{children}</motion.div>
+      <m.div className="tilt-content" style={{ rotateX, rotateY }}>{children}</m.div>
     </div>
   );
 }
