@@ -1,4 +1,5 @@
 import { Code2, Download, Layers3, MapPin } from "lucide-react";
+import Link from "next/link";
 import { MagneticLink } from "@/components/common/MagneticLink";
 import { Parallax } from "@/components/common/Parallax";
 
@@ -9,7 +10,7 @@ export function HeroSection() {
         <p className="eyebrow">Full-stack software engineer</p>
         <h1>Lin Htet <span>Aung.</span></h1>
         <p className="hero-description">
-          I build web applications for teams with complex workflows, from the interfaces people use to the systems behind them.
+          I build full-stack web applications and ERP tools. My work with Ace Data Systems in Myanmar includes real estate platforms and digital insurance products. <Link className="inline-link" href="/experience" prefetch={false}>See my engineering experience.</Link>
         </p>
         <div className="hero-actions">
           <MagneticLink href="/projects">Explore projects</MagneticLink>

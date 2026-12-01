@@ -6,9 +6,9 @@ import { LegacySectionLinks } from "@/components/common/LegacySectionLinks";
 import { MagneticLink } from "@/components/common/MagneticLink";
 import { Reveal } from "@/components/common/Reveal";
 import { featuredProjects } from "@/config/projects.config";
-import { pageMetadata } from "@/config/site.config";
+import { pageMetadata, site } from "@/config/site.config";
 
-export const metadata = pageMetadata("/", "Full-Stack Software Engineer in Chiang Mai", "Lin Htet Aung builds full-stack web applications, ERP workflows, and scalable software with Next.js, TypeScript, .NET, and Spring Boot.");
+export const metadata = pageMetadata("/", site.role, site.description);
 
 const strengths = [
   { icon: Code2, title: "Frontend engineering", stack: "Next.js, Nuxt.js, TypeScript" },

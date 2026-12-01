@@ -1,10 +1,11 @@
 import { WorkHistories } from "@/components/experience/WorkHistories";
+import Link from "next/link";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { MagneticLink } from "@/components/common/MagneticLink";
 import { pageMetadata } from "@/config/site.config";
 
-export const metadata = pageMetadata("/experience", "Software Engineering Experience & Services", "Review Lin Htet Aung’s full-stack software engineering services and work history in ERP, real estate, real-time web applications, and insurance.");
+export const metadata = pageMetadata("/experience", "Software Engineering Experience with Myanmar Teams", "Explore Lin Htet Aung’s work as a software engineer at Ace Data Systems in Myanmar, including real estate, insurance, and full-stack web development.");
 
 const services = [
   { title: "Full-stack web development", text: "Build or extend a web application, from responsive interfaces to APIs and data workflows." },
@@ -21,8 +22,8 @@ const questions = [
 export default function ExperiencePage() {
   return (
     <main id="main-content" className="page-shell">
-      <SectionHeading title="Experience">
-        Full-stack engineering for business operations, insurance, real estate, and education.
+      <SectionHeading title="Software engineering experience">
+        At Ace Data Systems in Myanmar, I worked on <Link className="inline-link" href="/projects/brick-ledger" prefetch={false}>Brick Ledger’s real estate platform</Link> and digital products for Tokio Marine Singapore. My freelance work includes ERP and education applications.
       </SectionHeading>
       <section aria-labelledby="services-title">
         <Reveal className="section-top"><h2 id="services-title">Services</h2></Reveal>
