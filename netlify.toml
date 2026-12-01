@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "https://linhtetaung.netlify.app/*"
+  to = "https://linhtetaung.digitclover.com/:splat"
+  status = 301
+  force = true
