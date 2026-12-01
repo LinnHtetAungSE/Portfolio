@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Link from "next/link";
 import { JsonLd } from "@/components/common/JsonLd";
 import { MotionProvider } from "@/components/common/MotionProvider";
+import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { site, structuredData } from "@/config/site.config";
 import "./globals.css";
@@ -40,18 +40,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <JsonLd data={structuredData} />
       </head>
-      <body>
+      <body id="page-top">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
         <MotionProvider>{children}</MotionProvider>
-        <footer className="site-footer page-shell">
-          <Link href="/">{site.name}</Link>
-          <span>Chiang Mai, Thailand</span>
-          <nav aria-label="Footer">
-            <Link href="/libraries">Open-source libraries</Link>
-            <Link href="/contact">Get in touch</Link>
-          </nav>
-        </footer>
+        <Footer />
       </body>
     </html>
   );
